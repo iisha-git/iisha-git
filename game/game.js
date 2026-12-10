@@ -24,8 +24,10 @@ function draw(){ctx.clearRect(0,0,720,400);rect(0,0,720,400,'#0d1117');
  if(state!=='won'){rect(bx-12,yy+28,25,20,'#c7a07b');rect(bx-2,yy+28,5,20,'#efd3a1');text('{}',bx-9,yy+42,12,'#503c48')}
  text(`gates ${score} / 5`,20,29,15,'#9bd0a7');text('COMMIT COURIER',canvas.width-186,29,14,'#d7bfdf');
  if(['ready','lost','paused','won'].includes(state)){
-  ctx.fillStyle='#0d1117';const ox=(canvas.width-350)/2,oy=state==='won'?42:117;ctx.fillRect(ox,oy,350,state==='won'?104:142);text({ready:'SPECIAL DELIVERY',lost:'OOPS, A LITTLE BUMP',paused:'TAKE A BREATHER',won:'PARCEL DELIVERED'}[state],ox+22,oy+(state==='won'?30:44),19,'#e5cae9');
-  const lines={ready:['Space / tap to start','Flap through five green gates'],lost:['Your bird is okay.','Space / tap to try again.'],paused:['Space / tap to resume.'],won:['Five gates. One happy mailbox.','Space / tap for one more flight.']}[state];lines.forEach((s,i)=>text(s,ox+22,oy+(state==='won'?60:78)+i*(state==='won'?20:25),13))
+  // Smaller pop-ups than the first version, and never smaller than the phone needs.
+  const wide=canvas.width>=700,pw=wide?260:300,ph=state==='won'?78:104,ox=(canvas.width-pw)/2,oy=state==='won'?58:132,ts=wide?15:17,ls=wide?11:12.5;
+  ctx.fillStyle='#0d1117';ctx.fillRect(ox,oy,pw,ph);text({ready:'SPECIAL DELIVERY',lost:'OOPS, A LITTLE BUMP',paused:'TAKE A BREATHER',won:'PARCEL DELIVERED'}[state],ox+16,oy+(state==='won'?26:34),ts,'#e5cae9');
+  const lines={ready:['Space / tap to start','Flap through five green gates'],lost:['Your bird is okay.','Space / tap to try again.'],paused:['Space / tap to resume.'],won:['Five gates. One happy mailbox.','Space / tap for one more flight.']}[state];lines.forEach((s,i)=>text(s,ox+16,oy+(state==='won'?48:60)+i*(state==='won'?16:19),ls))
  }
 }
 function tick(now){const dt=Math.min(.025,Math.max(0,(now-last)/1000));last=now;update(dt);draw();requestAnimationFrame(tick)}
