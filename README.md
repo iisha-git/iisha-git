@@ -1,3 +1,6 @@
+<p align="center"><img src="assets/garden-lead.png" width="100%" alt="Tap the bird to play."></p>
+<p align="center"><a href="https://iisha-git.github.io/iisha-git/game/"><img src="assets/flappy.gif" width="100%" alt="Commit courier. Tap to open the five-gate delivery game. The animation is decorative, not contribution data."></a></p>
+
 <h3 align="center">Tech stack</h3>
 <p align="center">
 <img src="assets/badges/java.svg" height="28" alt="Java">
@@ -31,6 +34,3 @@
 <img src="assets/badges/expo.svg" height="28" alt="Expo">
 <img src="assets/badges/esp32.svg" height="28" alt="ESP32">
 </p>
-
-<p align="center"><img src="assets/garden-lead.png" width="100%" alt="Tap the bird to play."></p>
-<p align="center"><a href="https://iisha-git.github.io/iisha-git/game/"><img src="assets/flappy.gif" width="100%" alt="Commit courier. Tap to open the five-gate delivery game. The animation is decorative, not contribution data."></a></p>
