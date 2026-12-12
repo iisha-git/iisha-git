@@ -1,6 +1,5 @@
 const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d'),statusEl=document.querySelector('#status');
 const up=new Image(),down=new Image(),mark=new Image();up.src='assets/bird-up.png';down.src='assets/bird-down.png';mark.src='assets/github-mark.png';
-canvas.width=window.innerWidth<600?480:720;
 let state='ready',y=200,vy=0,scroll=0,score=0,last=0,time=0,pausedFrom='playing';
 const gates=[{x:520,cy:200},{x:810,cy:150},{x:1100,cy:230},{x:1390,cy:175},{x:1680,cy:210}];
 function report(s){statusEl.textContent=s}function reset(){state='ready';y=200;vy=0;scroll=0;score=0;time=0;report('Ready. Press Space or tap the game to start.');draw()}
@@ -37,8 +36,15 @@ function activate(){
  flap();
 }
 canvas.addEventListener('pointerdown',e=>{if(e.isPrimary===false||e.button>0)return;e.preventDefault();canvas.focus({preventScroll:true});activate()});
-window.addEventListener('keydown',e=>{if(e.code!=='Space')return;if(['A','INPUT','TEXTAREA','BUTTON'].includes(e.target.tagName)||e.target.isContentEditable)return;e.preventDefault();if(e.repeat)return;activate()});
+window.addEventListener('keydown',e=>{if(e.code!=='Space')return;if(e.ctrlKey||e.metaKey||e.altKey)return;if(['A','INPUT','TEXTAREA','BUTTON','SELECT'].includes(e.target.tagName)||e.target.isContentEditable)return;e.preventDefault();if(e.repeat)return;activate()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='playing'){state='paused';report('Paused while away. Press Space or tap to resume.')}});
 // Read-only diagnostics let the local review verify physics and controls, no network or private data.
 window.courierSnapshot=()=>({state,y,vy,scroll,score,next:gates.find(g=>g.x-scroll+44>=130)||null});
+// Fit the backing store to the space the canvas actually gets, and refit on resize or rotation,
+// so the art never stretches after the window or the phone changes size.
+const stage=canvas.parentElement;
+function fitCanvas(){const w=stage.clientWidth<600?480:720;if(canvas.width!==w){canvas.width=w;draw()}}
+fitCanvas();
+window.addEventListener('resize',fitCanvas);
+window.addEventListener('orientationchange',fitCanvas);
 requestAnimationFrame(tick);
